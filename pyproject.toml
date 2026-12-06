@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nyc-taxi-lakehouse"
+version = "0.1.0"
+description = "Batch ETL pipeline (bronze, silver, gold) for NYC taxi trips with PySpark and Databricks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pyspark>=3.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "black>=24"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
